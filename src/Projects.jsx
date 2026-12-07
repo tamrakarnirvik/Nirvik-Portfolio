@@ -138,7 +138,7 @@ function Projects() {
               className="projects-page-card projects-reveal"
               key={project.number}
               style={{
-                "--delay": `${index * 100}ms`,
+                "--delay": `${index * 50}ms`,
               }}
             >
               <div className="projects-page-number">

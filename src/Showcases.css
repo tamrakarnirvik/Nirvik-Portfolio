@@ -22,3 +22,28 @@
   .featured-work { grid-template-columns: 1fr; }
   .study { padding-top: 105px; }
 }
+
+.featured-work > a { display: block; border-radius: 12px; overflow: hidden; }
+.featured-work a:focus-visible, .study button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.featured-work .text-link:hover { gap: 8px; }
+.study-shot button { display: block; width: 100%; background: none; border: 0; border-radius: 12px; cursor: zoom-in; }
+.gallery { margin: auto; width: min(1100px, 94vw); max-height: 94dvh; overflow: auto; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); }
+.gallery::backdrop { background: rgb(0 0 0 / 78%); }
+body:has(.gallery[open]) { overflow: hidden; }
+.gallery img { display: block; width: 100%; max-height: 66dvh; object-fit: contain; }
+.gallery-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.gallery-actions button { font: inherit; min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--text); cursor: pointer; }
+.gallery-actions button:last-child { margin-left: auto; }
+.gallery p { padding-top: 10px; }
+.overall-readiness { margin-top: 24px; }
+.overall-readiness i { transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .overall-readiness i { transition: transform 250ms ease-out; }
+  .featured-work img, .featured-work .text-link svg { transition: transform 200ms ease-out; }
+  .featured-work > a:focus-visible img { transform: scale(1.02); }
+  .featured-work .text-link:focus-visible svg { transform: translateX(3px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .featured-work > a:hover img { transform: scale(1.02); }
+  .featured-work .text-link:hover svg { transform: translateX(3px); }
+}

@@ -79,7 +79,7 @@ function App() {
       <main>
         {/* HERO */}
         <section id="home" className="hero section">
-          <div className="hero-content reveal">
+          <div className="hero-content">
             <div className="availability">
               <span></span>
               Open to Opportunities
@@ -187,7 +187,7 @@ function App() {
 </div>
           </div>
 
-          <div className="hero-visual reveal reveal-delay">
+          <div className="hero-visual">
   <div className="visual-glow"></div>
   <div className="visual-circle"></div>
 
@@ -295,7 +295,7 @@ function App() {
           </div>
 
           <div className="about-grid">
-            <div className="about-text reveal" style={{ "--delay": "80ms" }}>
+            <div className="about-text reveal" style={{ "--delay": "0ms" }}>
               <p className="large-text">
                 I work on e-commerce operations at <strong>Mahaguthi Craft with Conscience</strong> in Kathmandu, where I manage product information and website content for a handicraft store.
               </p>
@@ -309,7 +309,7 @@ function App() {
               </a>
             </div>
 
-            <div className="about-stats reveal" style={{ "--delay": "180ms" }}>
+            <div className="about-stats reveal" style={{ "--delay": "50ms" }}>
               <div className="stat">
                 <span>01</span>
                 <strong>Curiosity</strong>
@@ -347,7 +347,7 @@ function App() {
               <div
                 className="skill-card reveal"
                 key={skill.title}
-                style={{ "--delay": `${index * 80}ms` }}
+                style={{ "--delay": `${index * 50}ms` }}
               >
                 <div className="skill-number">0{index + 1}</div>
 
@@ -401,7 +401,7 @@ function App() {
 
             <div
   className="timeline-item reveal"
-  style={{ "--delay": "100ms" }}
+  style={{ "--delay": "50ms" }}
 >
               <div className="timeline-date">2025 — 2026</div>
 
@@ -419,7 +419,7 @@ function App() {
 
             <div
   className="timeline-item reveal"
-  style={{ "--delay": "200ms" }}
+  style={{ "--delay": "100ms" }}
 >
               <div className="timeline-date">PRESENT</div>
 
