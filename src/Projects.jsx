@@ -1,37 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
-  ArrowUpRight,
   ExternalLink,
   MapPin,
-  Menu,
-  Moon,
-  Sun,
-  X,
 } from "lucide-react";
 
 import "./Projects.css";
 
 function Projects() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const [darkMode, setDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("portfolio-theme");
-
-    if (savedTheme) {
-      return savedTheme === "dark";
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
-    localStorage.setItem(
-      "portfolio-theme",
-      darkMode ? "dark" : "light"
-    );
-  }, [darkMode]);
-
   useEffect(() => {
     const revealElements =
       document.querySelectorAll(".projects-reveal");
@@ -60,14 +35,6 @@ function Projects() {
     };
   }, []);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
-
-  const toggleTheme = () => {
-    setDarkMode((current) => !current);
-  };
-
   const projects = [
     {
       number: "01",
@@ -76,7 +43,7 @@ function Projects() {
       description:
         "A web application for managing cloth donations, connecting donors with cloth banks, and keeping track of donation requests.",
       technologies: ["Django", "Python", "SQLite", "HTML", "CSS", "JS"],
-      link: "#",
+      link: "/projects/kapada-sahayog",
     },
     {
       number: "02",
@@ -85,116 +52,23 @@ function Projects() {
       description:
         "Worked on Product Management, Digital Marketing, Search Engine Optimization (SEO), website content, and day-to-day operations for an online authentic handicraft store.",
       technologies: ["WordPress", "WooCommerce", "SEO", "Canva"],
-      link: "#",
+      link: "/projects/e-commerce",
     },
     {
       number: "03",
-      title: "Data Analytics Dashboard",
+      title: "Order Readiness Dashboard",
       category: "DATA ANALYTICS",
       description:
-        "A dashboard project for exploring business data, identifying trends, and presenting results through clear visualizations.",
-      technologies: ["Excel", "SQL", "Python", "Power BI"],
-      link: "#",
+        "Explore five sample orders by priority to see how many units are ready and where the largest shortfall sits.",
+      technologies: ["Next.js", "TypeScript", "React"],
+      link: "/projects/order-readiness",
     },
   ];
 
   return (
     <div className="projects-page">
 
-      {/* NAVBAR */}
-      <header className="navbar">
-        <div className="nav-container">
 
-          <a href="/" className="logo" onClick={closeMenu}>
-            __nirvik<span></span>
-          </a>
-
-          <nav
-            className={`nav-links ${
-              menuOpen ? "active" : ""
-            }`}
-          >
-            <a href="/#home" onClick={closeMenu}>
-              Home
-            </a>
-
-            <a href="/#about" onClick={closeMenu}>
-              About
-            </a>
-
-            <a href="/#skills" onClick={closeMenu}>
-              Skills
-            </a>
-
-            <a
-              href="/projects"
-              onClick={closeMenu}
-            >
-              Projects
-            </a>
-
-            <a href="/CV.pdf" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            onClick={closeMenu}>
-            CV
-            </a>
-
-            <a href="/#contact" onClick={closeMenu}>
-              Contact
-            </a>
-          </nav>
-
-          <div className="nav-actions">
-
-            <button
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={
-                darkMode
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-              }
-              title={
-                darkMode
-                  ? "Light mode"
-                  : "Dark mode"
-              }
-            >
-              {darkMode ? (
-                <Sun size={17} />
-              ) : (
-                <Moon size={17} />
-              )}
-            </button>
-
-            <a
-              href="/#contact"
-              className="nav-button"
-            >
-              Let's Talk
-              <ArrowUpRight size={16} />
-            </a>
-
-            <button
-              className="mobile-menu"
-              onClick={() =>
-                setMenuOpen(!menuOpen)
-              }
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? (
-                <X size={25} />
-              ) : (
-                <Menu size={25} />
-              )}
-            </button>
-
-          </div>
-        </div>
-      </header>
-
-      {/* PROJECTS */}
       <main className="projects-page-main">
 
         <div className="projects-heading-layout">
@@ -277,7 +151,7 @@ function Projects() {
                   {project.category}
                 </span>
 
-                <h2>{project.title}</h2>
+                <h2><a href={project.link}>{project.title}</a></h2>
 
                 <p>{project.description}</p>
 

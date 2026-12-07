@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
   ArrowUpRight,
   BarChart3,
@@ -7,11 +7,7 @@ import {
   Globe,
   Mail,
   MapPin,
-  Menu,
-  Moon,
   Send,
-  Sun,
-  X,
 } from "lucide-react";
 
 import {
@@ -24,28 +20,7 @@ import {
 import "./App.css";
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-    const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0,
-  });
-
   useEffect(() => {
-  const handleMouseMove = (event) => {
-    setMousePosition({
-      x: event.clientX,
-      y: event.clientY,
-    });
-  };
-
-  window.addEventListener("mousemove", handleMouseMove);
-
-  return () => {
-    window.removeEventListener("mousemove", handleMouseMove);
-  };
-}, []);
-
-useEffect(() => {
   const revealElements = document.querySelectorAll(".reveal");
 
   const observer = new IntersectionObserver(
@@ -72,30 +47,6 @@ useEffect(() => {
   };
 }, []);
 
-const [darkMode, setDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("portfolio-theme");
-
-    if (savedTheme) {
-      return savedTheme === "dark";
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
-    localStorage.setItem("portfolio-theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
-
-  const toggleTheme = () => {
-    setDarkMode((current) => !current);
-  };
-
-  
   const skills = [
     {
       icon: <Code2 size={23} />,
@@ -124,77 +75,7 @@ const [darkMode, setDarkMode] = useState(() => {
   ];
 
     return (
-    <>
-      <div
-        className="mouse-glow"
-        style={{
-          left: `${mousePosition.x}px`,
-          top: `${mousePosition.y}px`,
-        }}
-      />
-
-      <div className="app">
-      
-
-      {/* NAVBAR */}
-      <header className="navbar">
-        <div className="nav-container">
-          <a href="#home" className="logo" onClick={closeMenu}>
-            __nirvik<span></span>
-          </a>
-
-          <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
-  <a href="#home" onClick={closeMenu}>
-    Home
-  </a>
-
-  <a href="#about" onClick={closeMenu}>
-    About
-  </a>
-
-  <a href="#skills" onClick={closeMenu}>
-    Skills
-  </a>
-
-  <a href="/projects" onClick={closeMenu}>
-    Projects
-  </a>
-
-  <a href="/CV.pdf" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
-    CV
-  </a>
-
-  <a href="#contact" onClick={closeMenu}>
-    Contact
-  </a>
-</nav>
-
-          <div className="nav-actions">
-            <button
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-              title={darkMode ? "Light mode" : "Dark mode"}
-            >
-              {darkMode ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
-
-            <a href="#contact" className="nav-button">
-              Let's Talk
-              <ArrowUpRight size={16} />
-            </a>
-
-            <button
-              className="mobile-menu"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <X size={25} /> : <Menu size={25} />}
-            </button>
-          </div>
-        </div>
-      </header>
-
+    <div className="app">
       <main>
         {/* HERO */}
         <section id="home" className="hero section">
@@ -212,13 +93,11 @@ const [darkMode, setDarkMode] = useState(() => {
               </h1>
 
             <h2>
-              Developer <span>×</span> Data
-              <br />
-              Analytics Enthusiast.
+              I build web applications and analyze business data.
             </h2>
 
             <p className="hero-description">
-              I build web applications and data-driven solutions with a focus on practical, user-friendly experiences.
+              Explore a Django donation platform and an interactive view of order readiness.
             </p>
 
             <div className="hero-buttons">
@@ -393,6 +272,17 @@ const [darkMode, setDarkMode] = useState(() => {
 </section>
 
 
+        <section className="section featured-work" aria-labelledby="featured-heading">
+          <a href="/projects/kapada-sahayog" aria-label="View the Kapada Sahayog case study">
+            <img src="/showcase/landing.jpg" alt="Kapada Sahayog donation platform homepage" loading="lazy" />
+          </a>
+          <div className="section-heading">
+            <span>FEATURED PROJECT</span>
+            <h2 id="featured-heading">Kapada Sahayog</h2>
+            <p>I built a Django application for coordinating clothing donations. Follow a pickup request from the donor’s form to the cloth bank’s admin screen.</p>
+            <a className="text-link" href="/projects/kapada-sahayog">Explore the donation workflow <ArrowUpRight size={17} /></a>
+          </div>
+        </section>
         {/* ABOUT */}
         <section id="about" className="section about">
           <div className="section-heading reveal">
@@ -407,20 +297,10 @@ const [darkMode, setDarkMode] = useState(() => {
           <div className="about-grid">
             <div className="about-text reveal" style={{ "--delay": "80ms" }}>
               <p className="large-text">
-                I'm interested in technology, web development, and data.
-                I enjoy building <strong>practical solutions</strong> that are simple to use and easy to <strong>understand</strong>.
+                I work on e-commerce operations at <strong>Mahaguthi Craft with Conscience</strong> in Kathmandu, where I manage product information and website content for a handicraft store.
               </p>
-
               <p>
-                My interests are mainly in web development and data analytics.
-                I enjoy understanding a problem, working through the details, 
-                and building a solution that serves a clear purpose.
-              </p>
-
-              <p>
-                I'm currently expanding my skills in 
-                modern web technologies, databases, data analysis, 
-                and application development.
+                One question I explore in my dashboard project is how to spot an urgent order that is still short of its requested quantity. The interactive preview shows how I use order data to answer it.
               </p>
 
               <a href="#contact" className="text-link">
@@ -492,7 +372,7 @@ const [darkMode, setDarkMode] = useState(() => {
         {/* EXPERIENCE */}
         <section className="section experience">
           <div className="section-heading reveal">
-            <span>04 / JOURNEY</span>
+            <span>03 / JOURNEY</span>
 
             <h2>
               My professional
@@ -563,7 +443,7 @@ const [darkMode, setDarkMode] = useState(() => {
             <div className="contact-glow"></div>
 
             <div className="contact-content">
-              <span>05 / CONTACT</span>
+              <span>04 / CONTACT</span>
 
               <h2>
                 Have an idea?
@@ -693,7 +573,7 @@ const [darkMode, setDarkMode] = useState(() => {
   </div>
 </footer>
         </div>
-    </>
+
   );
 }
 
